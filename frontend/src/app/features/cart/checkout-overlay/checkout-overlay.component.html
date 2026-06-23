@@ -1,0 +1,16 @@
+@if (cartService.checkoutActive()) {
+  <div class="fixed inset-0 bg-black/90 z-[70] flex flex-col items-center justify-center p-6 text-center space-y-6">
+    <div class="space-y-4 max-w-sm">
+      <div class="w-16 h-16 bg-brand-500/10 border border-brand-500/30 rounded-full flex items-center justify-center mx-auto text-brand-400">
+        <app-icon name="shield-check" class="w-8 h-8 animate-bounce" />
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold text-white">Processando Gateway Digital</h3>
+        <p class="text-xs text-slate-400">Criptografando faturamento e preparando empacotamento dos arquivos STL selecionados...</p>
+      </div>
+      <div class="w-full bg-darkCard rounded-full h-2 overflow-hidden border border-darkBorder">
+        <div class="bg-brand-500 h-full transition-all duration-1000" [style.width.%]="progress"></div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,54 @@
+@if (model()) {
+  <div class="bg-darkCard border border-darkBorder rounded-3xl p-6 sm:p-8 space-y-6">
+    <div class="space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">{{ model()!.printer }}</span>
+        <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">{{ model()!.supports }}</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">{{ model()!.title }}</h1>
+      <p class="text-xs text-slate-400 flex items-center gap-1">
+        Por <span class="text-brand-400 hover:underline cursor-pointer font-semibold">{{ model()!.creator }}</span>
+        <app-icon name="badge-check" class="w-4 h-4 text-emerald-400" />
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4 py-2 border-y border-darkBorder">
+      <div class="flex items-center text-yellow-400 gap-0.5">
+        @for (star of stars; track $index) {
+          <app-icon name="star" class="w-4 h-4 fill-current" />
+        }
+        <span class="text-slate-300 text-xs font-semibold ml-2">{{ model()!.rating }}</span>
+      </div>
+      <span class="text-xs text-slate-500">|</span>
+      <span class="text-xs text-slate-400 flex items-center gap-1">
+        <app-icon name="download" class="w-3.5 h-3.5 text-slate-500" />
+        <strong class="text-slate-300">{{ model()!.downloads }}</strong> Downloads
+      </span>
+    </div>
+
+    <div class="space-y-4">
+      <div class="flex items-baseline justify-between">
+        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Preço do Arquivo STL</span>
+        <span class="text-3xl font-black text-white">R$ {{ model()!.price | number:'1.2-2':'pt-BR' }}</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button (click)="addToCart.emit()" class="w-full bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-brand-500/20">
+          <app-icon name="shopping-cart" class="w-5 h-5" />
+          Adicionar ao Carrinho
+        </button>
+        <button (click)="buyNow.emit()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/10">
+          <app-icon name="wallet" class="w-5 h-5" />
+          Comprar Agora
+        </button>
+      </div>
+    </div>
+
+    <div class="p-3.5 bg-darkBg rounded-xl border border-darkBorder flex items-start gap-3">
+      <app-icon name="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+      <div class="space-y-0.5">
+        <h4 class="text-xs font-bold text-slate-200">Garantia VoxelVault</h4>
+        <p class="text-[11px] text-slate-400">Todos os arquivos são testados em fatiadores comuns (Cura, PrusaSlicer e Lychee) para garantir malhas totalmente fechadas (manifold) e livres de furos.</p>
+      </div>
+    </div>
+  </div>
+}

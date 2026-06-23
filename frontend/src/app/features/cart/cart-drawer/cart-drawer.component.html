@@ -1,0 +1,64 @@
+<div
+  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ease-in-out"
+  [class.opacity-0]="!cartService.drawerOpen()"
+  [class.pointer-events-none]="!cartService.drawerOpen()"
+  (click)="cartService.closeDrawer()"
+>
+  <div
+    class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-darkBg border-l border-darkBorder p-6 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out"
+    [class.translate-x-full]="!cartService.drawerOpen()"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="flex items-center justify-between pb-4 border-b border-darkBorder">
+      <div class="flex items-center gap-2">
+        <app-icon name="shopping-basket" class="w-5 h-5 text-brand-500" />
+        <h3 class="text-lg font-bold text-white">Seu Carrinho STL</h3>
+      </div>
+      <button (click)="cartService.closeDrawer()" class="p-2 hover:bg-darkCard border border-darkBorder hover:border-slate-500 rounded-xl transition-all cursor-pointer">
+        <app-icon name="x" class="w-5 h-5 text-slate-400 hover:text-white" />
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto py-4 space-y-4">
+      @if (cartService.items().length === 0) {
+        <div class="text-center py-16 text-slate-500 space-y-3">
+          <app-icon name="shopping-cart" class="w-10 h-10 mx-auto text-slate-700" />
+          <p class="text-sm">Seu carrinho está vazio.</p>
+        </div>
+      } @else {
+        @for (item of cartService.items(); track item.id) {
+          <div class="flex items-center gap-3 p-3 bg-darkCard border border-darkBorder rounded-xl justify-between">
+            <img [src]="item.image" class="w-12 h-12 object-cover rounded-lg border border-darkBorder" [alt]="item.title" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-slate-200 truncate">{{ item.title }}</h4>
+              <span class="text-[10px] text-slate-500 block uppercase font-medium">Por {{ item.creator }}</span>
+              <span class="text-xs font-black text-brand-400">R$ {{ item.price | number:'1.2-2':'pt-BR' }}</span>
+            </div>
+            <button (click)="cartService.remove(item.id)" class="p-2 hover:bg-red-500/10 rounded-lg text-slate-500 hover:text-red-400 transition-colors">
+              <app-icon name="trash-2" class="w-4 h-4" />
+            </button>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="pt-4 border-t border-darkBorder space-y-4">
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs text-slate-400">
+          <span>Itens Selecionados</span>
+          <span>{{ cartService.count() }} item(ns)</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="font-bold text-slate-200">Total</span>
+          <span class="font-black text-brand-400 text-lg">R$ {{ cartService.total() | number:'1.2-2':'pt-BR' }}</span>
+        </div>
+      </div>
+
+      <button (click)="cartService.checkout()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-brand-500/20">
+        <app-icon name="credit-card" class="w-5 h-5" />
+        Finalizar Compra Digital
+      </button>
+      <p class="text-[10px] text-center text-slate-500">Nenhum custo físico é aplicável. Acesso instantâneo a todos os arquivos no faturamento.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+@if (toasts().length) {
+  <div class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2">
+    @for (toast of toasts(); track toast.id) {
+      <div class="flex items-center gap-2.5 px-4 py-3 bg-darkCard border border-darkBorder rounded-2xl shadow-2xl text-xs animate-in">
+        @switch (toast.type) {
+          @case ('success') {
+            <app-icon name="check-circle-2" class="w-4 h-4 text-emerald-400" />
+          }
+          @case ('warning') {
+            <app-icon name="alert-triangle" class="w-4 h-4 text-yellow-400" />
+          }
+          @default {
+            <app-icon name="info" class="w-4 h-4 text-brand-400" />
+          }
+        }
+        <span class="text-slate-300 font-medium">{{ toast.message }}</span>
+      </div>
+    }
+  </div>
+}

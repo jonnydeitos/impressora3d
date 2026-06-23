@@ -1,0 +1,17 @@
+<div class="p-4 bg-darkCard border border-darkBorder rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+  <div class="flex items-center gap-3 w-full sm:w-auto">
+    <img [src]="model().image" class="w-16 h-16 object-cover rounded-xl border border-darkBorder" [alt]="model().title" />
+    <div class="space-y-0.5">
+      <h4 class="text-sm font-bold text-slate-200 line-clamp-1">{{ model().title }}</h4>
+      <p class="text-[10px] text-slate-400">
+        Tamanho: <span class="text-slate-300 font-mono">{{ model().fileSize }}</span> |
+        Formato: <span class="text-slate-300 font-mono">{{ model().format }}</span>
+      </p>
+      <p class="text-[10px] text-slate-500">Adquirido em: {{ model().date }}</p>
+    </div>
+  </div>
+  <button (click)="download.emit(model().title)" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all shrink-0">
+    <app-icon name="download-cloud" class="w-4 h-4" />
+    Baixar STL (.zip)
+  </button>
+</div>

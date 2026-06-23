@@ -1,0 +1,19 @@
+<div
+  [class]="layout() === 'vertical'
+    ? 'flex flex-col gap-2'
+    : 'flex items-center gap-2 bg-darkCard border border-darkBorder p-1 rounded-xl text-xs text-slate-400 self-start'"
+>
+  @for (option of options; track option.id) {
+    <button
+      (click)="printerChange.emit(option.id)"
+      [class]="activePrinter() === option.id ? activeClass : inactiveClass"
+      [class.w-full]="layout() === 'vertical'"
+      [class.text-left]="layout() === 'vertical'"
+      [class.bg-darkCard]="layout() === 'vertical'"
+      [class.border]="layout() === 'vertical'"
+      [class.border-darkBorder]="layout() === 'vertical'"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,39 @@
+<section class="space-y-8 sm:space-y-10">
+  <app-hero-banner />
+
+  <div id="featured-collection" class="space-y-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <app-icon name="sparkles" class="w-5 h-5 text-brand-500 shrink-0" />
+          Coleção em Destaque
+        </h2>
+        <p class="text-sm text-slate-400 mt-1">Modelos verificados selecionados pela equipe VoxelVault.</p>
+      </div>
+      <a
+        routerLink="/catalog"
+        class="inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors group shrink-0"
+      >
+        Ver catálogo completo
+        <app-icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      </a>
+    </div>
+
+    @if (loading) {
+      <div class="flex justify-center py-16">
+        <div class="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    } @else {
+      <app-models-grid [models]="models" (addToCart)="onAddToCart($event)" />
+    }
+
+    <div class="flex justify-center pt-2">
+      <a
+        routerLink="/catalog"
+        class="bg-darkCard hover:bg-darkBorder border border-darkBorder text-slate-200 hover:text-white font-semibold text-sm px-8 py-3 rounded-xl transition-all"
+      >
+        Explorar todos os modelos
+      </a>
+    </div>
+  </div>
+</section>

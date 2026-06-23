@@ -1,0 +1,15 @@
+<div [class]="layout() === 'vertical' ? 'flex flex-col gap-2' : 'flex items-center gap-2'">
+  @for (option of options; track option.id) {
+    <button
+      (click)="supportsChange.emit(option.id)"
+      [class]="activeSupports() === option.id ? activeClass : inactiveClass"
+      [class.w-full]="layout() === 'vertical'"
+      [class.text-left]="layout() === 'vertical'"
+      [class.bg-darkCard]="layout() === 'vertical' && activeSupports() !== option.id"
+      [class.border]="layout() === 'vertical' && activeSupports() !== option.id"
+      [class.border-darkBorder]="layout() === 'vertical' && activeSupports() !== option.id"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>

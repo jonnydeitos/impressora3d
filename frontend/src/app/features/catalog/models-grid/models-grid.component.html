@@ -1,0 +1,9 @@
+@if (models().length === 0) {
+  <app-no-results (resetFilters)="resetFilters.emit()" />
+} @else {
+  <div [class]="gridClass">
+    @for (model of models(); track model.id) {
+      <app-model-card [model]="model" (addToCart)="addToCart.emit($event)" />
+    }
+  </div>
+}

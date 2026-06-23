@@ -1,0 +1,113 @@
+<section class="space-y-6 sm:space-y-8">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Catálogo Completo</h1>
+      <p class="text-sm text-slate-400 mt-1">
+        Explore todos os modelos STL disponíveis no VoxelVault.
+      </p>
+    </div>
+    @if (!loading) {
+      <div class="text-sm text-slate-400 shrink-0">
+        <span class="text-white font-semibold">{{ models.length }}</span>
+        {{ models.length === 1 ? 'modelo encontrado' : 'modelos encontrados' }}
+      </div>
+    }
+  </div>
+
+  <div class="lg:grid lg:grid-cols-[280px_1fr] lg:gap-8 lg:items-start">
+    <aside class="space-y-6 lg:sticky lg:top-28">
+      <div class="bg-darkCard border border-darkBorder rounded-2xl p-5 space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <app-icon name="sliders-horizontal" class="w-4 h-4 text-brand-500" />
+            Filtros
+          </h2>
+          @if (activeFilterCount > 0) {
+            <button
+              (click)="resetFilters()"
+              class="text-xs text-brand-400 hover:text-brand-300 font-medium transition-colors"
+            >
+              Limpar
+            </button>
+          }
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Categoria</h3>
+          <app-category-filters
+            layout="vertical"
+            [activeCategory]="filters.category"
+            (categoryChange)="setCategory($event)"
+          />
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Impressora</h3>
+          <app-printer-filter
+            layout="vertical"
+            [activePrinter]="filters.printer"
+            (printerChange)="setPrinter($event)"
+          />
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Suportes</h3>
+          <app-supports-filter
+            layout="vertical"
+            [activeSupports]="filters.supports"
+            (supportsChange)="setSupports($event)"
+          />
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ordenar por</h3>
+          <app-sort-filter [activeSort]="filters.sort" (sortChange)="setSort($event)" />
+        </div>
+      </div>
+    </aside>
+
+    <div class="space-y-5 mt-6 lg:mt-0">
+      <div class="lg:hidden space-y-4 bg-darkCard border border-darkBorder rounded-2xl p-4">
+        <app-category-filters
+          [activeCategory]="filters.category"
+          (categoryChange)="setCategory($event)"
+        />
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+          <app-printer-filter
+            [activePrinter]="filters.printer"
+            (printerChange)="setPrinter($event)"
+          />
+          <app-sort-filter [activeSort]="filters.sort" (sortChange)="setSort($event)" />
+        </div>
+      </div>
+
+      @if (filterStatusVisible) {
+        <div class="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+          <span>
+            Mostrando resultados para
+            <span class="text-brand-400 font-semibold">{{ filterTag }}</span>
+          </span>
+          <button
+            (click)="resetFilters()"
+            class="text-xs text-slate-500 hover:text-white underline transition-colors"
+          >
+            Limpar filtros
+          </button>
+        </div>
+      }
+
+      @if (loading) {
+        <div class="flex justify-center py-16">
+          <div class="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      } @else {
+        <app-models-grid
+          columns="catalog"
+          [models]="models"
+          (addToCart)="onAddToCart($event)"
+          (resetFilters)="resetFilters()"
+        />
+      }
+    </div>
+  </div>
+</section>

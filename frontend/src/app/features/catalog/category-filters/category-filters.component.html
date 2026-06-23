@@ -1,0 +1,12 @@
+<div [class]="layout() === 'vertical' ? 'flex flex-col gap-2' : 'flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-6 sm:gap-y-4 pb-1'">
+  @for (cat of categories; track cat.id) {
+    <button
+      (click)="categoryChange.emit(cat.id)"
+      [class]="activeCategory() === cat.id ? activeClass : inactiveClass"
+      [class.w-full]="layout() === 'vertical'"
+      [class.text-left]="layout() === 'vertical'"
+    >
+      {{ cat.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,42 @@
+<div class="relative bg-gradient-to-r from-emerald-950 via-slate-950 to-teal-950 rounded-3xl overflow-hidden border border-darkBorder py-12 px-8 sm:px-12 flex flex-col md:flex-row items-center justify-between gap-8 mesh-blueprint">
+  <div class="max-w-xl space-y-4 text-center md:text-left z-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-500/10 border border-brand-500/30 text-brand-400 rounded-full text-xs font-semibold">
+      <app-icon name="sparkles" class="w-3.5 h-3.5" />
+      Modelos de Alta Qualidade Verificados
+    </div>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+      Seu próximo projeto de
+      <span class="bg-gradient-to-r from-emerald-100 via-emerald-300 to-brand-500 bg-clip-text text-transparent font-black drop-shadow-[0_2px_15px_rgba(16,185,129,0.4)]">
+        impressão 3D
+      </span>
+      começa aqui.
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base">
+      Explore milhares de STL fantásticos para jogos, cosplay, utilidades funcionais e muito mais. Todos testados e prontos para fatiar.
+    </p>
+    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+      <button routerLink="/catalog" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-all shadow-lg shadow-brand-500/20">
+        Explorar Catálogo
+      </button>
+      <a href="#featured-collection" class="text-sm text-slate-300 hover:text-white font-medium flex items-center gap-2 group">
+        Coleção em Destaque
+        <app-icon name="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      </a>
+    </div>
+  </div>
+  <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+    <div class="absolute inset-0 bg-brand-500/10 rounded-full blur-3xl animate-pulse"></div>
+    <div class="w-60 h-60 border-2 border-dashed border-brand-500/30 rounded-2xl flex items-center justify-center animate-[spin_20s_linear_infinite] relative">
+      <div class="absolute w-12 h-12 border border-brand-500 bg-darkBg/90 rounded-lg flex items-center justify-center -top-6 -left-6">
+        <app-icon name="layers" class="w-5 h-5 text-brand-400" />
+      </div>
+      <div class="absolute w-12 h-12 border border-emerald-500 bg-darkBg/90 rounded-lg flex items-center justify-center -bottom-6 -right-6">
+        <app-icon name="cpu" class="w-5 h-5 text-emerald-400" />
+      </div>
+    </div>
+    <div class="absolute flex flex-col items-center">
+      <app-icon name="printer" class="w-20 h-20 text-brand-500 animate-bounce" />
+      <span class="text-xs font-mono text-brand-400 tracking-widest mt-2 uppercase">STL COMPATIBLE</span>
+    </div>
+  </div>
+</div>

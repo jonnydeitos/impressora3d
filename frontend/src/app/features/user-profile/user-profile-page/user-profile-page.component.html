@@ -1,0 +1,49 @@
+<section class="space-y-8">
+  <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-darkBorder">
+    <div class="flex items-center gap-4">
+      <div class="w-20 h-20 rounded-full bg-slate-800 border-4 border-brand-500 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" alt="Avatar Usuário" class="w-full h-full object-cover" />
+      </div>
+      <div>
+        <h2 class="text-2xl font-black text-white">Alexandre Silveira</h2>
+        <p class="text-xs text-slate-400">Membro desde Março de 2026</p>
+        <span class="inline-flex items-center gap-1.5 bg-brand-500/10 text-brand-400 text-[10px] font-bold px-2 py-0.5 rounded-full mt-2 uppercase">
+          Maker Nível 4
+        </span>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <div class="p-4 bg-darkCard border border-darkBorder rounded-2xl text-center min-w-[100px]">
+        <span class="text-xl font-bold text-white block">{{ library.length }}</span>
+        <span class="text-[10px] text-slate-500 uppercase font-semibold">Arquivos Baixados</span>
+      </div>
+      <div class="p-4 bg-darkCard border border-darkBorder rounded-2xl text-center min-w-[100px]">
+        <span class="text-xl font-bold text-white block">R$ 150</span>
+        <span class="text-[10px] text-slate-500 uppercase font-semibold">Economizados</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+      <app-icon name="folder-down" class="w-5 h-5 text-brand-400" />
+      Minha Biblioteca de Arquivos 3D
+    </h3>
+
+    @if (loading) {
+      <div class="flex justify-center py-8">
+        <div class="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    } @else if (library.length === 0) {
+      <div class="col-span-2 text-center py-8 text-slate-500 border border-dashed border-darkBorder rounded-2xl">
+        <p class="text-sm">Você ainda não adquiriu nenhum modelo STL.</p>
+      </div>
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (item of library; track item.id) {
+          <app-download-library-item [model]="item" (download)="onDownload($event)" />
+        }
+      </div>
+    }
+  </div>
+</section>

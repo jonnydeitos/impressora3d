@@ -1,0 +1,8 @@
+<div #canvasContainer class="viewer-canvas w-full h-[420px] sm:h-[520px] bg-[#070a08] cursor-grab active:cursor-grabbing relative mesh-blueprint overflow-hidden">
+  @if (loading) {
+    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#070a08]/80">
+      <div class="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+      <span class="text-xs font-medium text-slate-400 font-mono">Renderizando STL...</span>
+    </div>
+  }
+</div>

@@ -1,0 +1,38 @@
+<div class="bg-darkCard border border-darkBorder hover:border-brand-500/50 rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-brand-500/10">
+  <a [routerLink]="['/product', model().id]" class="relative overflow-hidden cursor-pointer aspect-video block">
+    <img
+      [src]="model().image"
+      [alt]="model().title"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 bg-darkBg"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-darkBg/90 via-transparent to-transparent opacity-60"></div>
+    <div class="absolute bottom-2 left-2 flex flex-wrap gap-1">
+      <span class="text-[9px] font-bold px-2 py-0.5 rounded-full border" [class]="printerColorClass()">{{ model().printer }}</span>
+      <span class="text-[9px] font-bold px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-400 border-emerald-500/20">{{ model().supports }}</span>
+    </div>
+  </a>
+  <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+    <div class="space-y-1">
+      <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">{{ model().creator }}</span>
+      <a [routerLink]="['/product', model().id]" class="text-sm font-bold text-slate-200 hover:text-brand-400 transition-colors line-clamp-1 cursor-pointer block">
+        {{ model().title }}
+      </a>
+    </div>
+    <div class="flex items-center justify-between pt-2 border-t border-darkBorder/60">
+      <div>
+        <span class="text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Valor do STL</span>
+        <span class="text-base font-black text-white">R$ {{ model().price | number:'1.2-2':'pt-BR' }}</span>
+      </div>
+      <div class="flex gap-1.5">
+        <a [routerLink]="['/product', model().id]" class="p-2 bg-darkBg hover:bg-darkBorder border border-darkBorder rounded-xl text-slate-300 hover:text-white transition-colors" title="Visualização 3D">
+          <app-icon name="eye" class="w-4 h-4" />
+        </a>
+        <button (click)="addToCart.emit(model())" class="p-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl transition-colors" title="Adicionar ao Carrinho">
+          <app-icon name="plus" class="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
